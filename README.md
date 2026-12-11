@@ -8,7 +8,7 @@ Mapa de calles inundadas de Guayaquil: novedades oficiales o de prensa (con fuen
 - Datos: Supabase (tablas `reportes` y `oficiales`; los usuarios solo escriben por las funciones `reportar` y `votar`).
 
 ## Archivos
-- `site/`: la página (HTML, CSS, JS). `site/config.js` lleva la URL y la clave publicable de Supabase.
+- `docs/`: la página (GitHub Pages la publica desde esta carpeta) (HTML, CSS, JS). `docs/config.js` lleva la URL y la clave publicable de Supabase.
 - `sql/`: esquema de la base y novedades oficiales cargadas.
 
 ## Moderar
