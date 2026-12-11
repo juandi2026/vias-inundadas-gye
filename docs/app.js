@@ -144,7 +144,7 @@
     box.appendChild(el('div', { text: it.txt + (it.tramo ? ' · ' + it.tramo : '') }));
     if (it.detalle) box.appendChild(el('div', { text: it.detalle }));
     if (it.kind === 'us') {
-      box.appendChild(el('div', { cls: 'm', text: 'Reporte de ' + (it.autor || 'un usuario') + ', ' + hace(it.ts) + '. Se borra a las ' + horaHasta(it.expira) + '. No verificado.' }));
+      box.appendChild(el('div', { cls: 'm', text: 'Reporte de ' + (it.autor || 'un usuario') + ', ' + hace(it.ts) + '. Se borra a las ' + horaHasta(it.expira) + ' · No verificado' }));
       if (it.sigue || it.paso) box.appendChild(el('div', { cls: 'm', text: it.sigue + ' dicen que sigue igual, ' + it.paso + ' que ya pasó.' }));
       if (!it.votado) {
         box.appendChild(el('div', { cls: 'acts' }, [
@@ -335,8 +335,9 @@
     var d = lugares.desde.ll, h = lugares.hasta.ll;
     var btn = $('btnRuta'); btn.disabled = true; btn.textContent = 'Buscando…';
     capaRuta.eachLayer(function (l) { if (l !== marcas.desde && l !== marcas.hasta) capaRuta.removeLayer(l); });
-    var evitar = puntosAEvitar();
-    valhalla(d, h, null, 0).then(function (normal) {
+    var evitar = [];
+    // recarga las novedades antes de calcular, para no usar datos de hace un minuto
+    cargar().then(function () { evitar = puntosAEvitar(); return valhalla(d, h, null, 0); }).then(function (normal) {
       var n = normal[0], afN = afectaciones(n.line, 35);
       var graves = afN.filter(function (a) { return a.evitar; });
       L.polyline(n.line, { color: '#7a8691', weight: 5, opacity: 0.8, dashArray: graves.length ? '6 8' : null }).addTo(capaRuta);
