@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vías inundadas Guayaquil</title>
+<meta name="description" content="Mapa de calles inundadas en Guayaquil con reportes oficiales y de usuarios, y rutas que las evitan.">
+<meta name="theme-color" content="#1d6fb8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="drop" aria-hidden="true"></span><div><h1>Vías inundadas</h1><p>Guayaquil</p></div></div>
+  <button id="btnYo" class="ghost" type="button" title="Ir a mi ubicación">Dónde estoy</button>
+</header>
+<main class="layout">
+  <div id="map" aria-label="Mapa de Guayaquil"></div>
+  <section class="panel" id="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="nov" aria-selected="true">Novedades</button>
+      <button role="tab" data-tab="ruta" aria-selected="false">Mi ruta</button>
+      <button role="tab" data-tab="rep" aria-selected="false">Reportar</button>
+    </nav>
+    <div class="tabbody" id="tab-nov">
+      <div class="legend">
+        <span><i class="sw s-intransitable"></i>No se puede pasar</span>
+        <span><i class="sw s-altos"></i>Solo carros altos</span>
+        <span><i class="sw s-precaucion"></i>Precaución</span>
+        <span><i class="sw s-ofi"></i>Oficial o prensa</span>
+      </div>
+      <p id="estado" class="note">Cargando…</p>
+      <ul id="lista" class="lista"></ul>
+    </div>
+    <div class="tabbody" id="tab-ruta" hidden>
+      <label class="fld">Desde
+        <div class="row"><input id="desde" placeholder="Dirección, lugar o toca Mapa" autocomplete="off">
+        <button class="mini" type="button" data-pick="desde">Mapa</button><button class="mini" type="button" id="desdeYo">Yo</button></div>
+        <ul class="sug" id="sug-desde"></ul>
+      </label>
+      <label class="fld">Hasta
+        <div class="row"><input id="hasta" placeholder="Dirección o lugar" autocomplete="off">
+        <button class="mini" type="button" data-pick="hasta">Mapa</button></div>
+        <ul class="sug" id="sug-hasta"></ul>
+      </label>
+      <button id="btnRuta" class="primary" type="button">Buscar ruta sin agua</button>
+      <div id="rutaRes"></div>
+    </div>
+    <div class="tabbody" id="tab-rep" hidden>
+      <ol class="pasos">
+        <li id="paso1">Toca en el mapa el punto inundado, o el <b>inicio</b> del tramo.</li>
+        <li id="paso2" class="muted">Si es un tramo largo, toca <b>Marcar fin</b> y luego el final en el mapa.</li>
+      </ol>
+      <div class="row"><button id="btnFin" class="mini" type="button" disabled>Marcar fin</button><button id="btnLimpiar" class="mini" type="button">Empezar de nuevo</button></div>
+      <form id="form" autocomplete="off">
+        <label class="fld">Calle o vía<input id="via" maxlength="80" required placeholder="Ej.: Av. Juan Tanca Marengo"></label>
+        <fieldset class="fld"><legend>¿Cómo está?</legend>
+          <label class="opt"><input type="radio" name="nivel" value="intransitable" required> No se puede pasar</label>
+          <label class="opt"><input type="radio" name="nivel" value="altos"> Solo carros altos</label>
+          <label class="opt"><input type="radio" name="nivel" value="precaucion"> Hay agua, se pasa con cuidado</label>
+        </fieldset>
+        <label class="fld">Detalle (opcional)<textarea id="detalle" maxlength="240" rows="2" placeholder="Ej.: agua a media llanta frente al colegio"></textarea></label>
+        <div class="row2">
+          <label class="fld">Tu nombre (opcional)<input id="autor" maxlength="40"></label>
+          <label class="fld">Se borra en<select id="horas"><option value="3">3 horas</option><option value="6" selected>6 horas</option><option value="12">12 horas</option><option value="24">24 horas</option></select></label>
+        </div>
+        <button class="primary" type="submit" id="btnEnviar">Publicar reporte</button>
+        <p id="repMsg" class="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
